@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía Estratégica: Campaña Reyes 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; background-color: #F3F4F6; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        /* Custom Timeline Styles using pure CSS/Tailwind logic */
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 4px solid #E5E7EB;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #6B21A8; /* AF Purple */
+            border: 2px solid white;
+        }
+        .timeline-item.active::before {
+            background-color: #F59E0B; /* Gold */
+        }
+    </style>
+    <!-- Chosen Palette: "Energetic & Professional" - Deep Purple (#4C1D95), Vibrant Gold (#F59E0B), Clean White (#FFFFFF), Light Gray (#F3F4F6) for background. Based on Anytime Fitness identity + "Reyes" theme. -->
+    
+    <!-- Application Structure Plan:
+         1. Hero Header: Title, Date, and Main Hook.
+         2. Executive Summary: The "Why" (Objectives).
+         3. The Offer (Mechanics): Visual breakdown of the "Gift" (Chart 1).
+         4. Pricing & Finance: Detailed pricing tables and Cost Efficiency Analysis (Chart 2).
+         5. Execution Timeline: Visual roadmap of dates.
+         6. Operational Limits: Constraints and Rules.
+         Structure chosen to flow from Strategy -> Mechanics -> Financials -> Execution.
+    -->
+
+    <!-- Visualization & Content Choices:
+         - Data Point: Mechanics (12+2, 6+1) -> Goal: Compare Composition -> Viz: Stacked Bar Chart -> Justification: Shows the ratio of paid vs free value clearly. -> Library: Chart.js (Canvas).
+         - Data Point: Monthly Savings -> Goal: Compare Values -> Viz: Grouped Bar Chart -> Justification: contrasting "List Price" vs "Effective Price" proves value. -> Library: Chart.js (Canvas).
+         - Data Point: Schedule -> Goal: Change/Sequence -> Viz: Vertical Timeline -> Justification: Clear linear progression of the campaign. -> Method: HTML/CSS.
+         - Data Point: Limits -> Goal: Inform/Warn -> Viz: Alert Cards -> Justification: High visibility for critical constraints. -> Method: HTML/Tailwind.
+         - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+    -->
+    
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="text-gray-800">
+
+    <!-- Header Section -->
+    <header class="bg-purple-900 text-white shadow-lg">
+        <div class="container mx-auto px-6 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <p class="text-yellow-400 font-bold uppercase tracking-widest text-sm mb-2">Estrategia Comercial 2026</p>
+                    <h1 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">
+                        Campaña: "Los Reyes<br>te regalan meses"
+                    </h1>
+                    <p class="text-lg text-purple-200 max-w-xl">
+                        Estrategia de retención y flujo de caja para el primer trimestre. Congelación de tarifas y bonificación de tiempo aire.
+                    </p>
+                </div>
+                <div class="bg-white text-purple-900 p-6 rounded-lg shadow-xl text-center min-w-[200px]">
+                    <span class="text-4xl">👑</span>
+                    <p class="font-bold text-xl mt-2">Objetivo</p>
+                    <p class="text-sm font-medium">Retención & Flujo Q1</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <div class="container mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-12 gap-8">
+
+        <!-- Intro / Objective Section -->
+        <div class="md:col-span-12">
+            <div class="bg-white rounded-lg shadow-md p-8 border-l-8 border-yellow-500 card-hover transition-all duration-300">
+                <h2 class="text-2xl font-bold text-purple-900 mb-4 flex items-center">
+                    <span class="text-3xl mr-3">🎯</span> Objetivo Estratégico
+                </h2>
+                <p class="text-gray-700 text-lg leading-relaxed">
+                    Esta campaña está diseñada para capitalizar los propósitos de año nuevo y la festividad del "Día de Reyes". El objetivo principal no es solo la captación, sino asegurar la <strong>permanencia</strong> de los socios actuales mediante la venta anticipada (prepago). Al cerrar contratos anuales y semestrales ahora, garantizamos el flujo de caja proyectado para el inicio de año y blindamos a la base de usuarios contra la deserción típica de febrero-marzo.
+                </p>
+            </div>
+        </div>
+
+        <!-- Mechanics Visualization Section -->
+        <div class="md:col-span-6 flex flex-col">
+            <div class="bg-white rounded-lg shadow-md p-6 flex-grow">
+                <h2 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Mecánica de la Promoción</h2>
+                <p class="text-gray-600 mb-6 text-sm">
+                    La propuesta de valor se centra en "regalar tiempo". Visualmente, el socio percibe un incremento directo en el valor de su inversión. El siguiente gráfico desglosa la composición de los planes prepagados.
+                </p>
+                
+                <!-- Chart Container -->
+                <div class="chart-container">
+                    <canvas id="mechanicsChart"></canvas>
+                </div>
+                <p class="text-center text-xs text-gray-500 mt-4">
+                    Comparativa de meses pagados vs. meses bonificados por los "Reyes".
+                </p>
+            </div>
+        </div>
+
+        <!-- Mechanics Text Details -->
+        <div class="md:col-span-6 flex flex-col gap-6">
+            <!-- Annual Card -->
+            <div class="bg-gradient-to-r from-purple-800 to-purple-900 rounded-lg shadow-md p-6 text-white card-hover">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-1">Prepago Anual</h3>
+                        <p class="text-purple-200 text-sm uppercase font-semibold">Oferta Principal</p>
+                    </div>
+                    <span class="text-4xl">🎁</span>
+                </div>
+                <div class="mt-6 flex items-end">
+                    <span class="text-5xl font-extrabold text-yellow-400">14</span>
+                    <span class="text-xl mb-2 ml-2 font-medium">Meses Totales</span>
+                </div>
+                <p class="mt-2 text-sm opacity-90">Pagas 12 meses + <strong>2 meses de regalo</strong>.</p>
+            </div>
+
+            <!-- Semiannual Card -->
+            <div class="bg-white rounded-lg shadow-md p-6 border border-gray-200 card-hover">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Prepago Semestral</h3>
+                        <p class="text-gray-500 text-sm uppercase font-semibold">Opción Flexible</p>
+                    </div>
+                    <span class="text-4xl">🗓️</span>
+                </div>
+                <div class="mt-6 flex items-end">
+                    <span class="text-5xl font-extrabold text-purple-700">7</span>
+                    <span class="text-xl mb-2 ml-2 font-medium text-gray-600">Meses Totales</span>
+                </div>
+                <p class="mt-2 text-sm text-gray-600">Pagas 6 meses + <strong>1 mes de regalo</strong>.</p>
+            </div>
+        </div>
+
+        <!-- Pricing Structure Section -->
+        <div class="md:col-span-12 mt-4">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 pl-4 border-l-4 border-purple-600">
+                Estructura de Precios y Análisis Financiero
+            </h2>
+            <p class="text-gray-600 mb-8 px-4">
+                Se han establecido dos niveles tarifarios. A continuación, analizamos el costo total de inversión para el usuario y demostramos la eficiencia financiera de la promoción comparando el precio de lista mensual contra el costo mensual efectivo (diluido).
+            </p>
+        </div>
+
+        <!-- Price Tables (Organize) -->
+        <div class="md:col-span-5 space-y-6">
+            <!-- Standard Table -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="bg-gray-100 px-6 py-3 border-b border-gray-200">
+                    <h3 class="font-bold text-gray-700">Tarifa Estándar</h3>
+                    <p class="text-xs text-gray-500">Metepec, Mixcoac, Echegaray</p>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4 pb-4 border-b border-dashed border-gray-200">
+                        <span class="text-gray-600">Mensualidad Base</span>
+                        <span class="font-mono font-bold text-lg">$799.00</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-purple-700 font-medium">Semestral (6+1)</span>
+                        <span class="font-mono font-bold text-xl">$4,794.00</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-yellow-600 font-bold">Anual (12+2)</span>
+                        <span class="font-mono font-bold text-2xl">$9,588.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Premium Table -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="bg-gray-800 text-white px-6 py-3 border-b border-gray-700">
+                    <h3 class="font-bold text-yellow-400">Tarifa Hipódromo</h3>
+                    <p class="text-xs text-gray-300">Sucursal Premium</p>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4 pb-4 border-b border-dashed border-gray-200">
+                        <span class="text-gray-600">Mensualidad Base</span>
+                        <span class="font-mono font-bold text-lg">$850.00</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-purple-700 font-medium">Semestral (6+1)</span>
+                        <span class="font-mono font-bold text-xl">$5,100.00</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-yellow-600 font-bold">Anual (12+2)</span>
+                        <span class="font-mono font-bold text-2xl">$10,200.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Financial Analysis Chart (Compare) -->
+        <div class="md:col-span-7">
+            <div class="bg-white rounded-lg shadow-md p-6 h-full flex flex-col justify-center">
+                <h3 class="text-lg font-bold text-gray-800 mb-2">Análisis de Ahorro Mensual</h3>
+                <p class="text-xs text-gray-500 mb-6">Comparativa: Precio de Lista vs. Costo Efectivo (Precio Total / Meses Totales)</p>
+                
+                <!-- Chart Container -->
+                <div class="chart-container">
+                    <canvas id="financeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline & Limits -->
+        <div class="md:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+            
+            <!-- Timeline Section -->
+            <div class="bg-white rounded-lg shadow-md p-8">
+                <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span class="mr-2">📅</span> Cronograma de Ejecución
+                </h2>
+                <div class="space-y-8 ml-2">
+                    <!-- Event 1 -->
+                    <div class="timeline-item">
+                        <h4 class="font-bold text-purple-900">3 de Enero: Lanzamiento</h4>
+                        <p class="text-sm text-gray-600">Inicio de "Teaser" y generación de expectativa en clubes y redes.</p>
+                    </div>
+                    <!-- Event 2 -->
+                    <div class="timeline-item active">
+                        <h4 class="font-bold text-yellow-600 text-lg">5 al 7 de Enero: Venta Principal</h4>
+                        <p class="text-sm text-gray-600 font-medium">Periodo "Hard Sell". Foco total en cierre de los 10 folios.</p>
+                    </div>
+                    <!-- Event 3 -->
+                    <div class="timeline-item">
+                        <h4 class="font-bold text-gray-700">8 y 9 de Enero: Cierre Rezagados</h4>
+                        <p class="text-sm text-gray-600">Extensión oculta para recuperación de ventas pendientes.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Limits & Constraints Section -->
+            <div class="bg-purple-50 rounded-lg shadow-md p-8 border border-purple-100">
+                <h2 class="text-xl font-bold text-purple-900 mb-6 flex items-center">
+                    <span class="mr-2">⚠️</span> Control y Limitantes
+                </h2>
+                <ul class="space-y-4">
+                    <li class="bg-white p-4 rounded shadow-sm flex items-start">
+                        <span class="text-red-500 font-bold mr-3">10</span>
+                        <p class="text-sm text-gray-700"><strong>Folios por Sucursal:</strong> Cupo estrictamente limitado para proteger el ticket promedio futuro.</p>
+                    </li>
+                    <li class="bg-white p-4 rounded shadow-sm flex items-start">
+                        <span class="text-green-500 font-bold mr-3">💲</span>
+                        <p class="text-sm text-gray-700"><strong>Congelación:</strong> Los precios son netos y protegen al usuario de ajustes inflacionarios anuales.</p>
+                    </li>
+                    <li class="bg-white p-4 rounded shadow-sm flex items-start">
+                        <span class="text-blue-500 font-bold mr-3">End</span>
+                        <p class="text-sm text-gray-700"><strong>Aplicación:</strong> Los meses de regalo se aplican al final de la vigencia del contrato.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="bg-gray-800 text-gray-400 py-6 text-center text-sm">
+        <p>Brief Ejecutivo Interno | Anytime Fitness | Enero 2026</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Utility: Label Wrapping Helper ---
+        // Splits long strings into arrays of shorter strings based on max length
+        function splitLabel(label, maxLength) {
+            if (label.length <= maxLength) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + 1 + words[i].length <= maxLength) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- Utility: Common Tooltip Configuration ---
+        // Mandatory config to handle multi-line labels in tooltips
+        const tooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- Chart 1: Mechanics (Stacked Bar) ---
+        const ctxMechanics = document.getElementById('mechanicsChart').getContext('2d');
+        const mechanicsData = {
+            labels: ['Prepago Semestral', 'Prepago Anual'], // Short labels, no split needed but logic is robust
+            datasets: [
+                {
+                    label: 'Meses Pagados',
+                    data: [6, 12],
+                    backgroundColor: '#6B21A8', // AF Purple
+                    borderRadius: 4,
+                },
+                {
+                    label: 'Meses de Regalo (Reyes)',
+                    data: [1, 2],
+                    backgroundColor: '#F59E0B', // Gold
+                    borderRadius: 4,
+                }
+            ]
+        };
+
+        new Chart(ctxMechanics, {
+            type: 'bar',
+            data: mechanicsData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { stacked: true },
+                    y: { 
+                        stacked: true,
+                        title: { display: true, text: 'Total de Meses' }
+                    }
+                },
+                plugins: {
+                    tooltip: tooltipConfig,
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // --- Chart 2: Financial Efficiency (Grouped Bar) ---
+        // Data Calculation:
+        // Standard Annual: 9588 / 14 months = ~684.85
+        // Standard Base: 799
+        // Hipodromo Annual: 10200 / 14 months = ~728.57
+        // Hipodromo Base: 850
+
+        // Preparing Labels with Wrapping Logic
+        const rawLabels = ['Estándar (Metepec/Mixcoac)', 'Premium (Hipódromo)'];
+        const processedLabels = rawLabels.map(l => splitLabel(l, 16));
+
+        const ctxFinance = document.getElementById('financeChart').getContext('2d');
+        const financeData = {
+            labels: processedLabels,
+            datasets: [
+                {
+                    label: 'Precio Lista Mensual',
+                    data: [799, 850],
+                    backgroundColor: '#9CA3AF', // Gray
+                    borderRadius: 4,
+                },
+                {
+                    label: 'Costo Efectivo con Promo',
+                    data: [684.85, 728.57],
+                    backgroundColor: '#10B981', // Emerald/Green for savings
+                    borderRadius: 4,
+                }
+            ]
+        };
+
+        new Chart(ctxFinance, {
+            type: 'bar',
+            data: financeData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Costo ($ MXN)' }
+                    }
+                },
+                plugins: {
+                    tooltip: tooltipConfig, // Using mandatory tooltip config
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
